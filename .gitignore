@@ -1,2 +1,47 @@
-/target
+
+# ===== Rust / Cargo =====
+target/
+**/target/
+Cargo.lock.backup
+*.rlib
+*.rmeta
+
+# ===== Cargo tooling =====
+.cargo/
+!/.cargo/config.toml
+
+# ===== Environment =====
 .env
+.env.*
+!.env.example
+
+# ===== Logs =====
+*.log
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Editors / IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# ===== Coverage / Profiling =====
+coverage/
+*.profraw
+*.profdata
+
+# ===== Docker =====
+*.pid
+
+# ===== CI / Build Artifacts =====
+dist/
+build/
+
+# ===== Misc =====
+*.bak
+*.old
+
