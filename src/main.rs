@@ -1,4 +1,5 @@
 use actix_web::{App, HttpResponse, HttpServer, Responder, get, post};
+use dotenvy::dotenv;
 
 #[get("/")]
 async fn hello() -> impl Responder {
@@ -11,27 +12,14 @@ async fn echo(req_body: String) -> impl Responder {
 }
 
 #[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    dotenv::dotenv().ok();
+async fn main() -> std::io::Result<()> {
+    dotenv().ok();
     env_logger::init();
+
     log::info!("Starting server");
-    let server = HttpServer::new(|| App::new().service(hello).service(echo))
+
+    HttpServer::new(|| App::new().service(hello).service(echo))
         .bind(("0.0.0.0", 8080))?
-        .run();
-
-    let shutdown_signal = async {
-        tokio::signal::ctrl_c().await.unwrap();
-        log::warn!("Ctrl-C signal received");
-    };
-
-    tokio::select! {
-        _ = server => {
-            log::info!("Server stopped");
-        }
-        _ = shutdown_signal => {
-            log::info!("Starting graceful shutdown");
-        }
-    }
-
-    Ok(())
+        .run()
+        .await
 }
